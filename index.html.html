@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiGi Dogs: Premium OTT & Digital Services</title>
+    <meta name="description" content="Instant Activation, Zero Hassle. Premium digital subscriptions at your fingertips.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Ensure font awesome if needed later, though standard emojis/SVGs preferred -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#121212',
+                        darker: '#0a0a0a',
+                        card: '#1e1e1e',
+                        accent: '#D4AF37', // Gold
+                        accentHover: '#F3E5AB', // Lighter gold for hover
+                        neon: '#00f3ff',
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'slide-in-right': 'slideInRight 0.5s ease-out forwards',
+                        'fade-out': 'fadeOut 0.5s ease-in forwards',
+                    },
+                    keyframes: {
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeOut: {
+                            '0%': { opacity: '1' },
+                            '100%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Subtle grid background pattern */
+        .bg-pattern {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Glassmorphism effects */
+        .glass {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Modal transitions */
+        .modal-active {
+            display: flex !important;
+        }
+
+        /* Hide scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37; 
+        }
+    </style>
+</head>
+<body class="bg-pattern min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <header class="fixed w-full top-0 z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center text-darker font-bold text-xl shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                        D
+                    </div>
+                    <span class="font-bold text-2xl tracking-wider text-white">DiGi <span class="text-accent">Dogs</span></span>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#products" class="text-gray-300 hover:text-accent transition-colors font-medium">Services</a>
+                    <a href="#features" class="text-gray-300 hover:text-accent transition-colors font-medium">Why Us</a>
+                    <a href="#contact" class="text-gray-300 hover:text-accent transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#products" class="px-6 py-2 rounded-full bg-transparent border border-accent text-accent hover:bg-accent hover:text-darker transition-all duration-300 font-semibold shadow-[0_0_10px_rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.6)]">
+                        View Plans
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#products" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-accent hover:bg-gray-800 rounded-md">Services</a>
+                <a href="#features" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-accent hover:bg-gray-800 rounded-md">Why Us</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-accent hover:bg-gray-800 rounded-md">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-24">
+        <!-- Hero Section -->
+        <section class="relative pt-20 pb-32 flex items-center justify-center min-h-[70vh] overflow-hidden">
+            <!-- Background effects -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent opacity-5 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <div class="inline-block mb-4 px-4 py-1 rounded-full border border-gray-700 bg-gray-900/50 text-sm font-medium text-gray-300 backdrop-blur-sm">
+                    🚀 India's #1 Premium Digital Service Provider
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 drop-shadow-lg">
+                    Premium OTT & <br />
+                    <span class="text-gradient">Digital Services</span>
+                </h1>
+                <p class="mt-4 text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-light">
+                    Instant Activation. Zero Hassle. Uninterrupted Entertainment.
+                </p>
+                <div class="mt-10 flex justify-center gap-4">
+                    <a href="#products" class="px-8 py-4 rounded-full bg-gradient-to-r from-accent to-yellow-600 text-darker font-bold text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                        Explore Subscriptions
+                    </a>
+                </div>
+                
+                <!-- Trust indicators -->
+                <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-sm text-gray-500 font-medium border-t border-gray-800 pt-8">
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Instant Delivery
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        100% Secure
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        24/7 Support
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Guaranteed Uptime
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Choose Your <span class="text-accent">Access</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Select from our premium range of services and get instant credentials directly via WhatsApp.</p>
+                </div>
+
+                <!-- Product Grid Container -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="product-grid">
+                    <!-- Products will be injected here via JS -->
+                </div>
+            </div>
+        </section>
+        
+        <section id="features" class="py-20 bg-dark border-y border-gray-900">
+             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                 <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose DiGi Dogs?</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 rounded-2xl glass hover:border-accent/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4">
+                            <span class="text-3xl">⚡</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Lightning Fast</h3>
+                        <p class="text-gray-400">Receive your login credentials within minutes of payment confirmation.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl glass hover:border-accent/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4">
+                            <span class="text-3xl">🛡️</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Private & Secure</h3>
+                        <p class="text-gray-400">Your details are completely confidential. We value your privacy above all.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl glass hover:border-accent/50 transition-colors">
+                        <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4">
+                            <span class="text-3xl">💎</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Premium Quality</h3>
+                        <p class="text-gray-400">Enjoy highest tier resolutions and uninterrupted service on all platforms.</p>
+                    </div>
+                </div>
+             </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="border-t border-gray-800 bg-darker py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center md:text-left">
+                
+                <div class="flex flex-col items-center md:items-start">
+                     <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center text-darker font-bold text-lg">D</div>
+                        <span class="font-bold text-xl text-white">DiGi <span class="text-accent">Dogs</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-xs">
+                        Your trusted provider for premium digital subscriptions. Experience the best without breaking the bank.
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="text-white font-bold mb-4">Contact Support</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="https://wa.me/919634567857" target="_blank" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2 justify-center md:justify-start">
+                                <svg class="w-5 h-5 text-green-500" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                                +91-9634567857
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:digilearnify2025@gmail.com" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2 justify-center md:justify-start">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                digilearnify2025@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="text-white font-bold mb-4">Legal</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+                &copy; <span id="year"></span> DiGi Dogs. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Overlay/Modal -->
+    <div id="payment-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 transition-opacity duration-300 opacity-0">
+        <div class="relative bg-card rounded-2xl border border-gray-700 shadow-2xl max-w-md w-full overflow-hidden transform scale-95 transition-transform duration-300" id="modal-content">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white bg-gray-800 rounded-full p-2 hover:bg-gray-700 transition-colors z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div class="p-8 text-center">
+                <div class="w-16 h-16 mx-auto bg-green-500/10 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-white mb-2" id="modal-product-name">Complete Payment</h3>
+                <p class="text-gray-400 mb-6 text-sm">Scan the QR code below using any UPI app to confirm your subscription.</p>
+                
+                <!-- QR Code Container -->
+                <div class="bg-white p-4 rounded-xl inline-block shadow-[0_0_20px_rgba(255,255,255,0.1)] mb-6">
+                    <img src="https://i.ibb.co/rfz99Zvj/qr-code.png" alt="Payment QR Code" class="w-48 h-48 object-cover rounded-lg" onerror="this.src='https://placehold.co/200x200/ffffff/000000?text=Scan+to+Pay'">
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-sm text-gray-500">After payment, send the screenshot to our WhatsApp support for instant activation.</p>
+                    <a href="https://wa.me/919634567857?text=Hello,%20I%20just%20made%20a%20payment.%20Here%20is%20my%20screenshot." target="_blank" class="block w-full py-3 px-4 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-lg">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        Send Screenshot
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919634567857" target="_blank" class="fixed bottom-6 left-6 z-40 animate-bounce-slow" aria-label="Chat on WhatsApp">
+        <div class="bg-green-500 text-white p-4 rounded-full shadow-[0_0_15px_rgba(34,197,94,0.5)] hover:bg-green-400 hover:scale-110 transition-all duration-300">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </div>
+    </a>
+
+    <!-- Social Proof Notification (Hidden initially) -->
+    <div id="social-proof" class="fixed bottom-6 right-6 z-40 hidden max-w-sm">
+        <div class="bg-gray-900 border border-gray-700 p-4 rounded-xl shadow-lg flex items-center gap-4">
+             <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                <span class="text-accent text-lg">🔔</span>
+             </div>
+             <div>
+                <p id="proof-text" class="text-sm text-gray-200">
+                    <span class="font-bold text-accent" id="proof-name">Someone</span> from <span id="proof-city">somewhere</span> just purchased <span class="font-bold" id="proof-product">Product</span>
+                </p>
+                <p class="text-xs text-gray-500 mt-1" id="proof-time">Just now</p>
+             </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-lg', 'bg-darker/90');
+                nav.classList.remove('glass');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-darker/90');
+                nav.classList.add('glass');
+            }
+        });
+
+        // Product Data
+        const products = [
+            { name: "Prime Video", imgUrl: "https://i.ibb.co/ccGhhSnG/image.png", desc: "Ad-free streaming, UHD quality." },
+            { name: "Social Media Boost", imgUrl: "https://i.ibb.co/WNqkvGf9/image.png", desc: "Grow your online presence fast." },
+            { name: "Reality Kings", imgUrl: "https://i.ibb.co/GNWCVtV/image.png", desc: "Premium exclusive content access." },
+            { name: "MOFOS", imgUrl: "https://i.ibb.co/q38FRj3V/image.png", desc: "High-definition exclusive library." },
+            { name: "Bang Bros", imgUrl: "https://i.ibb.co/zWhKYBgK/image.png", desc: "Unlimited streaming, top quality." },
+            { name: "Naughty America", imgUrl: "https://i.ibb.co/mFXyfMdY/image.png", desc: "4K ultra HD premium access." },
+            { name: "Brazzers", imgUrl: "https://i.ibb.co/Y74PTx1h/image.png", desc: "World's top premium network." },
+            { name: "YouPorn Premium", imgUrl: "https://i.ibb.co/VYx7bnCs/image.png", desc: "Ad-free, exclusive HD videos." },
+            { name: "FapHouse", imgUrl: "https://i.ibb.co/S7tSJg9Z/image.png", desc: "Curated premium collections." },
+            { name: "ALT Balaji", imgUrl: "https://i.ibb.co/7JKmNdV0/image.png", desc: "Original web series & shows." },
+            { name: "Aha", imgUrl: "https://i.ibb.co/svRJYMgy/image.png", desc: "100% Telugu & Tamil entertainment." },
+            { name: "PornHub Premium", imgUrl: "https://i.ibb.co/pjJhKH51/image.png", desc: "Ultimate ad-free HD experience." },
+            { name: "Netflix Yearly", imgUrl: "https://i.ibb.co/bRrKVtGb/image.png", desc: "4K Ultra HD, 4 Screens, 1 Year." },
+            { name: "Netflix Monthly", imgUrl: "https://i.ibb.co/WWjDJ2xf/image.png", desc: "Premium tier, instant setup." },
+            { name: "Youtube Premium", imgUrl: "https://i.ibb.co/spV912VS/image.png", desc: "Ad-free videos & YT Music." }
+        ];
+
+        // Render Product Grid
+        const gridContainer = document.getElementById('product-grid');
+        
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            // Adding a slight delay to animation based on index for a staggered effect if we were doing scroll animations
+            card.className = "bg-card rounded-2xl p-6 border border-gray-800 hover:border-accent/50 transition-all duration-300 hover:-translate-y-2 group flex flex-col h-full";
+            
+            // Clean up URLs to ensure they render if they are direct image links or placeholder if broken
+            const imgSource = product.imgUrl.replace('/image.png', '') + (product.imgUrl.includes('.png') ? '' : '.png'); // trying to ensure they are treatable as images if they are just page links, though best is actual image URL. Assuming the provided ibb.co links are image viewer pages, not raw image links usually. Let's use a fallback structure.
+
+            card.innerHTML = `
+                <div class="h-32 mb-6 flex items-center justify-center bg-gray-900 rounded-xl overflow-hidden relative group-hover:shadow-[0_0_15px_rgba(212,175,55,0.2)] transition-shadow">
+                    <!-- Image loading fallback strategy -->
+                    <img src="${product.imgUrl}" 
+                         alt="${product.name} Logo" 
+                         class="w-full h-full object-contain p-4"
+                         onerror="this.onerror=null; this.src='https://placehold.co/400x200/121212/D4AF37?text=${encodeURIComponent(product.name)}';">
+                </div>
+                <div class="flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-2">${product.name}</h3>
+                        <p class="text-sm text-gray-400 mb-6">${product.desc}</p>
+                    </div>
+                    <div>
+                        <button onclick="openModal('${product.name}')" class="w-full py-3 rounded-lg bg-gray-800 text-white font-semibold hover:bg-accent hover:text-darker transition-colors duration-300 border border-gray-700 hover:border-accent">
+                            Buy Now
+                        </button>
+                        <p class="text-center text-xs text-green-400 mt-3 font-medium flex items-center justify-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Instant Access | 24/7 Support
+                        </p>
+                    </div>
+                </div>
+            `;
+            gridContainer.appendChild(card);
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('payment-modal');
+        const modalContent = document.getElementById('modal-content');
+        const modalProductName = document.getElementById('modal-product-name');
+
+        function openModal(productName) {
+            modalProductName.textContent = `Get ${productName}`;
+            modal.classList.remove('hidden');
+            // Trigger reflow for transition
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            // Wait for transition to finish before hiding
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // Restore scrolling
+            }, 300);
+        }
+
+        // Close modal on clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Social Proof Logic
+        const names = ["Ankit", "Rahul", "Priya", "Sneha", "Vikram", "Rohan", "Amit", "Kavita", "Suresh", "Neha", "Arjun"];
+        const cities = ["Delhi", "Mumbai", "Bangalore", "Pune", "Hyderabad", "Chennai", "Kolkata", "Ahmedabad", "Jaipur", "Lucknow"];
+        const productNames = products.map(p => p.name);
+        
+        const socialProofEl = document.getElementById('social-proof');
+        const pName = document.getElementById('proof-name');
+        const pCity = document.getElementById('proof-city');
+        const pProduct = document.getElementById('proof-product');
+        const pTime = document.getElementById('proof-time');
+
+        function getRandomItem(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function getRandomTime() {
+            const times = ["Just now", "2 mins ago", "5 mins ago", "12 mins ago", "A minute ago"];
+            return getRandomItem(times);
+        }
+
+        function showSocialProof() {
+            // Populate random data
+            pName.textContent = getRandomItem(names);
+            pCity.textContent = getRandomItem(cities);
+            pProduct.textContent = getRandomItem(productNames);
+            pTime.textContent = getRandomTime();
+
+            // Show and animate
+            socialProofEl.classList.remove('hidden', 'animate-fade-out');
+            socialProofEl.classList.add('animate-slide-in-right');
+
+            // Hide after 5 seconds
+            setTimeout(() => {
+                socialProofEl.classList.remove('animate-slide-in-right');
+                socialProofEl.classList.add('animate-fade-out');
+                
+                // Fully hide after animation completes to reset
+                setTimeout(() => {
+                    socialProofEl.classList.add('hidden');
+                }, 500);
+                
+            }, 5000);
+        }
+
+        // Start showing social proof after a short delay, then loop
+        setTimeout(() => {
+            showSocialProof();
+            setInterval(showSocialProof, 15000); // Every 15 seconds as requested
+        }, 3000);
+
+    </script>
+</body>
+</html>
